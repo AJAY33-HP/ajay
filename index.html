@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login & File Upload</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: #f4f4f4;
+    }
+    .container {
+      max-width: 500px;
+      background: white;
+      padding: 20px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input[type="text"],
+    input[type="password"],
+    textarea,
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #007bff;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+    #output {
+      white-space: pre-wrap;
+      background: #eee;
+      padding: 10px;
+      margin-top: 20px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Login</h2>
+  <form id="loginForm">
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+
+  <div id="uploadSection" style="display: none;">
+    <h3>Paste Text or Upload a File</h3>
+    <textarea id="pastedText" rows="5" placeholder="Paste your text here..."></textarea>
+    <input type="file" id="fileInput">
+    <button onclick="handleFile()">Read File</button>
+    <div id="output"></div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const user = document.getElementById('username').value;
+    const pass = document.getElementById('password').value;
+    if(user && pass) {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('uploadSection').style.display = 'block';
+    } else {
+      alert("Please enter username and password.");
+    }
+  });
+  function handleFile() {
+    const fileInput = document.getElementById('fileInput');
+    const output = document.getElementById('output');
+    const pastedText = document.getElementById('pastedText').value;
+
+    if (fileInput.files.length > 0) {
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        output.textContent = e.target.result;
+      };
+      reader.readAsText(file);
+    } else if (pastedText.trim()) {
+      output.textContent = pastedText;
+    } else {
+      output.textContent = "No input provided.";
+    }
+  }
+</script>
+
+</body>
+</html>
